@@ -1,33 +1,38 @@
-import React from "react";
-import { MessageCircle } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 
 const CTASection: React.FC = () => {
   return (
-    <section
-      id="contact"
-      className="bg-gradient-to-br from-emerald-600 via-emerald-700 to-emerald-800 text-white relative overflow-hidden animate-fade-in-up"
-    >
-      <div className="absolute inset-0 bg-black/10"></div>
-      <div className="container mx-auto text-center py-24 px-6 relative z-10">
-        <h3 className="text-4xl md:text-5xl font-bold mb-6 animate-fade-in">
-          Siap Memulai Proyek Anda?
-        </h3>
-        <p className="max-w-2xl mx-auto mb-10 text-lg md:text-xl animate-fade-in-delay leading-relaxed">
-          Hubungi kami untuk konsultasi gratis dan mari kita wujudkan rumah
-          impian Anda bersama.
-        </p>
+    <section id="contact" className="bg-[#dead30]">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-9 px-5 py-16 sm:px-8 sm:py-20 md:flex-row md:items-end md:justify-between lg:px-14">
+        <div>
+          <p className="eyebrow mb-5 text-[#3d351f]">Punya rencana?</p>
+          <h2 className="display-font max-w-2xl text-4xl uppercase leading-[1.05] text-[#0a0a09] sm:text-6xl">
+            Mari mulai dari
+            <br />
+            obrolan sederhana.
+          </h2>
+          <p className="mt-4 max-w-md text-sm leading-6 text-[#3d351f]">
+            Ceritakan ide, kebutuhan, atau pertanyaan Anda. Kami senang
+            mendengarkan.
+          </p>
+        </div>
         <a
           href="https://wa.me/6281234567890?text=Halo%20ArchiHome,%20saya%20tertarik%20untuk%20konsultasi%20desain%20rumah."
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center bg-white text-emerald-700 px-10 py-4 rounded-full text-lg font-semibold shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-1 hover:bg-emerald-50 transform animate-fade-in-up"
-          style={{ animationDelay: "0.2s" }}
+          className="group inline-flex min-h-14 items-center justify-between gap-8 bg-[#0a0a09] px-5 py-4 text-[0.8rem] font-medium text-white transition-colors hover:bg-[#42452a] sm:min-w-[250px]"
         >
-          <MessageCircle className="mr-3 h-6 w-6 group-hover:scale-110 transition-transform duration-300" />
-          Konsultasi via WhatsApp
+          <span className="inline-flex items-center gap-3">
+            <MessageCircle size={17} strokeWidth={1.7} />
+            Konsultasi via WhatsApp
+          </span>
+          <ArrowUpRight
+            size={17}
+            strokeWidth={1.7}
+            className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
         </a>
       </div>
-      <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white/10 to-transparent"></div>
     </section>
   );
 };

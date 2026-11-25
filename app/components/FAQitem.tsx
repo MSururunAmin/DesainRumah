@@ -1,5 +1,4 @@
-// src/components/FAQItem.tsx
-"use client"; // This is required for components with interactivity
+"use client";
 
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
@@ -7,34 +6,49 @@ import { ChevronDown } from "lucide-react";
 interface FAQItemProps {
   question: string;
   answer: string;
+  number: string;
 }
 
-const FAQItem: React.FC<FAQItemProps> = ({ question, answer }) => {
+const FAQItem: React.FC<FAQItemProps> = ({ question, answer, number }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const answerId = `faq-answer-${number}`;
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_18px_60px_-40px_rgba(15,23,42,0.25)] transition duration-300 hover:-translate-y-0.5">
+    <article className="border-b border-[#d6d5ce]">
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
-        className="w-full flex justify-between items-center text-left text-lg md:text-xl font-semibold text-slate-900 px-6 py-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50"
+        aria-controls={answerId}
+        className="flex w-full items-center gap-4 py-5 text-left text-[#0a0a09] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b2881f] sm:py-6"
       >
-        <span>{question}</span>
-        <ChevronDown
-          className={`transform transition-transform duration-300 ${
-            isOpen ? "rotate-180" : ""
-          }`}
-          size={24}
-        />
+        <span className="w-7 shrink-0 text-[0.63rem] font-medium tracking-wide text-[#77786f]">
+          {number}
+        </span>
+        <span className="flex-1 text-[0.9rem] font-medium leading-6 sm:text-base">
+          {question}
+        </span>
+        <span className="ml-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#d6d5ce]">
+          <ChevronDown
+            aria-hidden="true"
+            className={`transition-transform duration-300 ${
+              isOpen ? "rotate-180" : ""
+            }`}
+            size={15}
+            strokeWidth={1.6}
+          />
+        </span>
       </button>
       <div
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen ? "max-h-96" : "max-h-0"
-        }`}
+        id={answerId}
+        hidden={!isOpen}
+        className="pb-5 pl-11 pr-10 sm:pb-6"
       >
-        <p className="text-slate-600 px-6 pb-6 leading-7">{answer}</p>
+        <p className="max-w-2xl text-[0.82rem] leading-6 text-[#65655f]">
+          {answer}
+        </p>
       </div>
-    </div>
+    </article>
   );
 };
 

@@ -1,13 +1,10 @@
-// src/components/Testimonials.tsx
-
-import React from "react";
-import StarRating from "./StarRating"; // Import komponen bintang kita
 import Image from "next/image";
+import StarRating from "./StarRating";
 
 const testimonialsData = [
   {
     id: 1,
-    name: "Budi Santoso",
+    name: "Budiono",
     title: "Pemilik Rumah, Semarang",
     quote:
       "Hasilnya melebihi ekspektasi! Tim ArchiHome sangat profesional dan detail. Rumah impian kami benar-benar terwujud.",
@@ -16,7 +13,7 @@ const testimonialsData = [
   },
   {
     id: 2,
-    name: "Citra Lestari",
+    name: "sulis tya wati",
     title: "Pengusaha Kafe",
     quote:
       "Desain interior kafenya keren banget! Pengunjung jadi betah dan omzet meningkat. Prosesnya juga cepat dan komunikatif.",
@@ -25,7 +22,7 @@ const testimonialsData = [
   },
   {
     id: 3,
-    name: "Ahmad Yudha",
+    name: "Yudha Pamungkas",
     title: "Keluarga Muda",
     quote:
       "Sangat direkomendasikan. Mereka bisa menerjemahkan keinginan kami yang abstrak menjadi desain yang fungsional dan indah.",
@@ -35,53 +32,83 @@ const testimonialsData = [
 ];
 
 const Testimonials: React.FC = () => {
+  const [featured, ...others] = testimonialsData;
+
   return (
-    <section
-      id="testimonials"
-      className="py-24 bg-gradient-to-br from-white via-slate-50 to-emerald-50 animate-fade-in-up"
-    >
-      <div className="container mx-auto text-center px-6">
-        <h3 className="text-4xl font-bold mb-4 text-slate-800 animate-fade-in">
-          Apa Kata Klien Kami
-        </h3>
-        <p className="text-slate-600 mb-16 max-w-3xl mx-auto text-lg animate-fade-in-delay">
-          Kepercayaan dan kepuasan klien adalah prioritas utama kami.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {testimonialsData.map((testimonial, index) => (
-            <div
-              key={testimonial.id}
-              className="group bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 animate-fade-in-up border border-slate-100"
-              style={{ animationDelay: `${index * 0.15}s` }}
-            >
-              <div className="flex-grow mb-6">
-                <p className="text-slate-700 italic text-lg leading-relaxed">
-                  "{testimonial.quote}"
-                </p>
-              </div>
-              <div className="flex items-center">
-                <div className="relative mr-4">
-                  <Image
-                    src={testimonial.avatar}
-                    alt={testimonial.name}
-                    width={64}
-                    height={64}
-                    className="rounded-full border-4 border-emerald-100 group-hover:border-emerald-200 transition-colors duration-300"
-                  />
-                  <div className="absolute inset-0 rounded-full bg-emerald-500 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
-                </div>
-                <div className="flex-1">
-                  <p className="font-bold text-slate-900 text-lg">
-                    {testimonial.name}
-                  </p>
-                  <p className="text-sm text-slate-500 mb-2">
-                    {testimonial.title}
-                  </p>
-                  <StarRating rating={testimonial.rating} className="mt-1" />
-                </div>
+    <section id="testimonials" className="bg-[#0a0a09] text-[#f5f5f3]">
+      <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28 lg:px-14">
+        <div className="mb-12 flex flex-col gap-5 md:mb-16 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow mb-5 text-[#d2b65f]">Cerita dari klien</p>
+            <h2 className="display-font max-w-lg text-4xl uppercase leading-[1.05] sm:text-5xl">
+              Ruang yang pas,
+              <br />
+              <span className="text-[#d2b65f]">cerita yang berbeda.</span>
+            </h2>
+          </div>
+          <p className="max-w-[330px] text-sm leading-6 text-[#c7c5bc]">
+            Yang paling penting bukan hanya bagaimana ruang terlihat, tapi
+            bagaimana rasanya saat ditinggali.
+          </p>
+        </div>
+
+        <div className="grid gap-8 border-t border-white/20 pt-8 md:grid-cols-[1.15fr_0.85fr] md:gap-16">
+          <article className="flex flex-col justify-between">
+            <div>
+              <StarRating
+                rating={featured.rating}
+                className="mb-7 gap-1 [&_svg]:h-4 [&_svg]:w-4 [&_svg]:text-[#dead30]"
+              />
+              <blockquote className="display-font max-w-2xl text-[1.8rem] leading-[1.25] sm:text-[2.4rem]">
+                “{featured.quote}”
+              </blockquote>
+            </div>
+            <div className="mt-8 flex items-center gap-3">
+              <Image
+                src={featured.avatar}
+                alt=""
+                width={44}
+                height={44}
+                className="h-11 w-11 rounded-full object-cover"
+              />
+              <div>
+                <p className="text-sm font-medium">{featured.name}</p>
+                <p className="text-xs text-[#b2b0a7]">{featured.title}</p>
               </div>
             </div>
-          ))}
+          </article>
+
+          <div className="divide-y divide-white/20 border-y border-white/20">
+            {others.map((testimonial) => (
+              <article
+                key={testimonial.id}
+                className="py-6 first:pt-5 last:pb-5"
+              >
+                <StarRating
+                  rating={testimonial.rating}
+                  className="mb-3 gap-0.5 [&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:text-[#dead30]"
+                />
+                <blockquote className="text-[0.88rem] leading-6 text-[#e2e4dc]">
+                  “{testimonial.quote}”
+                </blockquote>
+                <div className="mt-4 flex items-center gap-3">
+                  <Image
+                    src={testimonial.avatar}
+                    alt=""
+                    width={34}
+                    height={34}
+                    className="h-[34px] w-[34px] rounded-full object-cover"
+                  />
+                  <div>
+                    <p className="text-xs font-medium">{testimonial.name}</p>
+                    <p className="text-[0.67rem] text-[#b2b0a7]">
+                      {testimonial.title}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

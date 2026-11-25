@@ -11,7 +11,7 @@ import Testimonials from "./components/Testimonials";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="relative min-h-screen bg-[#f5f5f3]">
       <Header />
       <main>
         <HeroSection />

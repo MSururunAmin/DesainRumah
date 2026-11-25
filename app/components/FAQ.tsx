@@ -1,4 +1,3 @@
-// src/components/FAQ.tsx
 import React from "react";
 import FAQItem from "./FAQitem";
 
@@ -27,26 +26,33 @@ const faqData = [
 
 const FAQ: React.FC = () => {
   return (
-    <section id="faq" className="py-24 bg-slate-50">
-      <div className="container mx-auto px-4 max-w-5xl">
-        <div className="text-center mb-14">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-emerald-600 mb-3">
-            Pertanyaan Umum
+    <section id="faq" className="bg-[#f5f5f3]">
+      <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-20 sm:px-8 sm:py-28 md:grid-cols-[0.7fr_1.3fr] lg:gap-20 lg:px-14">
+        <div>
+          <p className="eyebrow mb-5">Sebelum mulai</p>
+          <h2 className="display-font text-4xl uppercase leading-[1.05] text-[#0a0a09] sm:text-5xl">
+            Ada yang ingin
+            <br />
+            <span className="text-[#77786f]">ditanyakan?</span>
+          </h2>
+          <p className="mt-5 max-w-sm text-sm leading-6 text-[#65655f]">
+            Sedikit gambaran untuk memulai. Kalau masih ada yang belum terjawab,
+            kami siap ngobrol.
           </p>
-          <h3 className="text-4xl md:text-5xl font-semibold text-slate-900">
-            FAQ untuk Desain Anda
-          </h3>
-          <p className="text-slate-600 max-w-2xl mx-auto mt-4 text-base sm:text-lg">
-            Jawaban untuk beberapa pertanyaan yang paling sering diajukan oleh
-            klien kami.
-          </p>
+          <a
+            href="#contact"
+            className="mt-6 inline-flex items-center gap-2 border-b border-[#b2881f] pb-1 text-[0.78rem] font-medium text-[#0a0a09] transition-colors hover:border-[#0a0a09]"
+          >
+            Hubungi tim kami <span aria-hidden="true">↗</span>
+          </a>
         </div>
-        <div className="grid gap-4">
+        <div className="border-t border-[#d6d5ce]">
           {faqData.map((item, index) => (
             <FAQItem
-              key={index}
+              key={item.question}
               question={item.question}
               answer={item.answer}
+              number={`0${index + 1}`}
             />
           ))}
         </div>

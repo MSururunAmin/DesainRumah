@@ -1,63 +1,73 @@
-import React from "react";
-import { Building, Home, Dices } from "lucide-react";
+import { Box, Building2, House } from "lucide-react";
+
+const services = [
+  {
+    number: "01",
+    icon: Building2,
+    title: "Arsitektur",
+    description:
+      "Dari denah hingga gambar kerja, setiap keputusan desain punya alasan dan tujuan.",
+  },
+  {
+    number: "02",
+    icon: House,
+    title: "Interior",
+    description:
+      "Ruang yang menyatukan fungsi, cahaya, dan material dengan cara hidup Anda.",
+  },
+  {
+    number: "03",
+    icon: Box,
+    title: "Visualisasi 3D",
+    description:
+      "Lihat dan rasakan rancangan lebih awal sebelum proses pembangunan dimulai.",
+  },
+];
 
 const ServicesSection: React.FC = () => {
   return (
-    <section
-      id="services"
-      className="py-24 bg-gradient-to-br from-slate-50 via-white to-emerald-50 animate-fade-in-up"
-    >
-      <div className="container mx-auto text-center px-6">
-        <h3 className="text-4xl font-bold mb-4 text-slate-800 animate-fade-in">
-          Layanan Kami
-        </h3>
-        <p className="text-slate-600 mb-16 max-w-3xl mx-auto text-lg animate-fade-in-delay">
-          Kami menyediakan solusi desain lengkap dari konsep hingga visualisasi
-          akhir.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          <div className="group bg-white p-10 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 animate-fade-in-up border border-slate-100">
-            <div className="mb-6 transform group-hover:scale-110 transition-transform duration-300">
-              <Building className="mx-auto h-16 w-16 text-emerald-600" />
-            </div>
-            <h4 className="text-2xl font-semibold mb-4 text-slate-800 group-hover:text-emerald-600 transition-colors duration-300">
-              Desain Arsitektur
-            </h4>
-            <p className="text-slate-600 leading-relaxed">
-              Perancangan bangunan dari denah, tampak, hingga gambar kerja
-              detail.
-            </p>
+    <section id="services" className="bg-[#f5f5f3]">
+      <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28 lg:px-14">
+        <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-end">
+          <div>
+            <p className="eyebrow mb-5">Apa yang kami kerjakan</p>
+            <h2 className="display-font max-w-lg text-4xl uppercase leading-[1.05] text-[#0a0a09] sm:text-5xl">
+              Baik desainnya.
+              <br />
+              <span className="text-[#77786f]">Lebih baik rasanya.</span>
+            </h2>
           </div>
-          <div
-            className="group bg-white p-10 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 animate-fade-in-up border border-slate-100"
-            style={{ animationDelay: "0.1s" }}
-          >
-            <div className="mb-6 transform group-hover:scale-110 transition-transform duration-300">
-              <Home className="mx-auto h-16 w-16 text-emerald-600" />
-            </div>
-            <h4 className="text-2xl font-semibold mb-4 text-slate-800 group-hover:text-emerald-600 transition-colors duration-300">
-              Desain Interior
-            </h4>
-            <p className="text-slate-600 leading-relaxed">
-              Menciptakan ruang interior yang nyaman, fungsional, dan sesuai
-              gaya Anda.
-            </p>
-          </div>
-          <div
-            className="group bg-white p-10 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 animate-fade-in-up border border-slate-100"
-            style={{ animationDelay: "0.2s" }}
-          >
-            <div className="mb-6 transform group-hover:scale-110 transition-transform duration-300">
-              <Dices className="mx-auto h-16 w-16 text-emerald-600" />
-            </div>
-            <h4 className="text-2xl font-semibold mb-4 text-slate-800 group-hover:text-emerald-600 transition-colors duration-300">
-              Visualisasi 3D
-            </h4>
-            <p className="text-slate-600 leading-relaxed">
-              Gambar dan animasi 3D realistis untuk melihat hasil akhir sebelum
-              dibangun.
-            </p>
-          </div>
+          <p className="max-w-[440px] text-sm leading-7 text-[#686d64] md:justify-self-end md:pb-1">
+            Satu tim untuk memikirkan rumah secara utuh. Kami menjaga setiap
+            detail tetap selaras, dari konsep pertama hingga visualisasi akhir.
+          </p>
+        </div>
+
+        <div className="mt-12 grid border-t border-[#d6d5ce] sm:mt-16 md:grid-cols-3">
+          {services.map(({ number, icon: Icon, title, description }) => (
+            <article
+              key={number}
+              className="group border-b border-[#d6d5ce] py-7 md:border-b-0 md:px-7 md:py-9 md:first:pl-0 md:last:pr-0 md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:border-[#d6d5ce]"
+            >
+              <div className="flex items-start justify-between">
+                <span className="text-[0.68rem] font-medium tracking-[0.12em] text-[#77786f]">
+                  {number} / 03
+                </span>
+                <Icon
+                  aria-hidden="true"
+                  className="text-[#b2881f] transition-transform duration-300 group-hover:-translate-y-1"
+                  size={23}
+                  strokeWidth={1.4}
+                />
+              </div>
+              <h3 className="display-font mt-8 text-3xl text-[#0a0a09]">
+                {title}
+              </h3>
+              <p className="mt-3 max-w-[300px] text-[0.83rem] leading-6 text-[#65655f]">
+                {description}
+              </p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

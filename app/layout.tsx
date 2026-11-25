@@ -5,9 +5,9 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "ArchiHome - Jasa Desain Rumah Profesional",
+  title: "ArchiHome — Studio Arsitektur & Interior Semarang",
   description:
-    "Mewujudkan rumah impian Anda dengan desain arsitektur dan interior yang elegan dan fungsional.",
+    "Studio desain arsitektur dan interior di Semarang. Merancang ruang yang terasa personal, nyaman dijalani, dan dibuat untuk bertahan.",
 };
 
 export default function RootLayout({
